@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Offene Geisternetze</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <div class="page-container">
+        <nav class="navbar">
+            <h:button value="Startseite" outcome="index"/>
+            <h:button value="Geisternetz melden" outcome="netz-melden"/>
+            <h:button value="Offene Geisternetze" outcome="offene-netze"/>
+            <h:button value="Alle Geisternetze" outcome="alle-netze"/>
+        </nav>
+
+        <h1>Offene Geisternetze</h1>
+
+        <h:messages globalOnly="true" showDetail="false"
+                    infoClass="success-msg" errorClass="error-msg"/>
+
+        <h:form id="listenformular">
+            <h:dataTable value="#{offeneNetzeBean.offeneNetze}"
+                         var="netz"
+                         styleClass="data-table">
+
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    #{netz.id}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Status</f:facet>
+                    <h:outputText value="#{netz.status}"
+                                  styleClass="status-badge status-#{netz.status}"/>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Größe</f:facet>
+                    #{netz.geschaetzteGroesse}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Standort</f:facet>
+                    #{netz.latitude} / #{netz.longitude}
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Gemeldet am</f:facet>
+                    <h:outputText value="#{netz.meldedatum}">
+                        <f:convertDateTime pattern="dd.MM.yyyy HH:mm" type="localDateTime"/>
+                    </h:outputText>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Meldende Person</f:facet>
+                    <h:outputText value="Anonym"
+                                  rendered="#{netz.meldendePerson.anonym}"/>
+                    <h:outputText value="#{netz.meldendePerson.name}"
+                                  rendered="#{!netz.meldendePerson.anonym}"/>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Details</f:facet>
+                    <h:button value="Details" outcome="netz-detail">
+                        <f:param name="netzId" value="#{netz.id}"/>
+                        <f:param name="from"   value="offene-netze"/>
+                    </h:button>
+                </h:column>
+
+                <h:column>
+                    <f:facet name="header">Aktionen</f:facet>
+                    <h:button value="Bergung übernehmen" outcome="bergung-uebernehmen">
+                        <f:param name="netzId" value="#{netz.id}"/>
+                    </h:button>
+                    <h:button value="Als verschollen melden" outcome="verschollen-melden">
+                        <f:param name="netzId" value="#{netz.id}"/>
+                    </h:button>
+                </h:column>
+
+            </h:dataTable>
+
+            <h:outputText value="Keine offenen Geisternetze vorhanden."
+                          rendered="#{empty offeneNetzeBean.offeneNetze}"
+                          styleClass="info-msg"/>
+        </h:form>
+    </div>
+</h:body>
+</html>

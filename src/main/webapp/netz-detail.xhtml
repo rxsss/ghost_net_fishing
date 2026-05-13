@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<f:metadata>
+    <f:viewParam name="netzId" value="#{netzDetailBean.geisternetzId}"/>
+    <f:viewParam name="from"   value="#{netzDetailBean.fromPage}"/>
+</f:metadata>
+<h:head>
+    <title>Geisternetz – Details</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <div class="page-container">
+        <nav class="navbar">
+            <h:button value="Startseite" outcome="index"/>
+            <h:button value="Geisternetz melden" outcome="netz-melden"/>
+            <h:button value="Offene Geisternetze" outcome="offene-netze"/>
+            <h:button value="Alle Geisternetze" outcome="alle-netze"/>
+        </nav>
+
+        <h1>Geisternetz – Details</h1>
+
+        <h:messages globalOnly="true" showDetail="false"
+                    infoClass="success-msg" errorClass="error-msg"/>
+
+        <h:panelGroup layout="block" rendered="#{netzDetailBean.geisternetz == null}">
+            <p class="info-msg">Geisternetz nicht gefunden.</p>
+        </h:panelGroup>
+
+        <h:panelGroup layout="block" rendered="#{netzDetailBean.geisternetz != null}">
+
+            <h2>Standort und Netz</h2>
+            <h:panelGrid columns="2" styleClass="form-grid">
+                <h:outputText value="ID"/>
+                <h:outputText value="#{netzDetailBean.geisternetz.id}"/>
+
+                <h:outputText value="Breitengrad (Latitude)"/>
+                <h:outputText value="#{netzDetailBean.geisternetz.latitude}"/>
+
+                <h:outputText value="Längengrad (Longitude)"/>
+                <h:outputText value="#{netzDetailBean.geisternetz.longitude}"/>
+
+                <h:outputText value="Geschätzte Größe"/>
+                <h:outputText value="#{netzDetailBean.geisternetz.geschaetzteGroesse}"/>
+
+                <h:outputText value="Beschreibung"/>
+                <h:outputText value="#{netzDetailBean.geisternetz.beschreibung}"/>
+
+                <h:outputText value="Status"/>
+                <h:outputText value="#{netzDetailBean.geisternetz.status}"
+                              styleClass="status-badge status-#{netzDetailBean.geisternetz.status}"/>
+            </h:panelGrid>
+
+            <h2>Meldung</h2>
+            <h:panelGrid columns="2" styleClass="form-grid">
+                <h:outputText value="Meldedatum"/>
+                <h:outputText value="#{netzDetailBean.geisternetz.meldedatum}">
+                    <f:convertDateTime pattern="dd.MM.yyyy HH:mm" type="localDateTime"/>
+                </h:outputText>
+
+                <h:outputText value="Meldende Person"/>
+                <h:outputText value="#{netzDetailBean.geisternetz.meldendePerson.anonym ? 'Anonym' : netzDetailBean.geisternetz.meldendePerson.name}"/>
+            </h:panelGrid>
+
+            <h:panelGroup layout="block"
+                          rendered="#{netzDetailBean.geisternetz.bergendePerson != null}">
+                <h2>Bergung</h2>
+                <h:panelGrid columns="2" styleClass="form-grid">
+                    <h:outputText value="Bergende Person"/>
+                    <h:outputText value="#{netzDetailBean.geisternetz.bergendePerson.name}"/>
+
+                    <h:outputText value="Telefonnummer"/>
+                    <h:outputText value="#{netzDetailBean.geisternetz.bergendePerson.telefonnummer}"/>
+
+                    <h:outputText value="Bergung eingetragen am"/>
+                    <h:outputText value="#{netzDetailBean.geisternetz.bergungEingetragenAm}">
+                        <f:convertDateTime pattern="dd.MM.yyyy HH:mm" type="localDateTime"/>
+                    </h:outputText>
+
+                    <h:outputText value="Geborgen am"
+                                  rendered="#{netzDetailBean.geisternetz.geborgenAm != null}"/>
+                    <h:outputText value="#{netzDetailBean.geisternetz.geborgenAm}"
+                                  rendered="#{netzDetailBean.geisternetz.geborgenAm != null}">
+                        <f:convertDateTime pattern="dd.MM.yyyy HH:mm" type="localDateTime"/>
+                    </h:outputText>
+                </h:panelGrid>
+            </h:panelGroup>
+
+            <h:panelGroup layout="block"
+                          rendered="#{netzDetailBean.geisternetz.verschollenMeldung != null}">
+                <h2>Verschollen-Meldung</h2>
+                <h:panelGrid columns="2" styleClass="form-grid">
+                    <h:outputText value="Gemeldet am"/>
+                    <h:outputText value="#{netzDetailBean.geisternetz.verschollenMeldung.gemeldetAm}">
+                        <f:convertDateTime pattern="dd.MM.yyyy HH:mm" type="localDateTime"/>
+                    </h:outputText>
+
+                    <h:outputText value="Name"/>
+                    <h:outputText value="#{netzDetailBean.geisternetz.verschollenMeldung.name}"/>
+
+                    <h:outputText value="Telefonnummer"/>
+                    <h:outputText value="#{netzDetailBean.geisternetz.verschollenMeldung.telefonnummer}"/>
+
+                    <h:outputText value="Hinweis"/>
+                    <h:outputText value="#{netzDetailBean.geisternetz.verschollenMeldung.hinweis}"/>
+                </h:panelGrid>
+            </h:panelGroup>
+
+            <h:panelGroup layout="block"
+                          rendered="#{netzDetailBean.geisternetz != null and netzDetailBean.geisternetz.status == 'BERGUNG_BEVORSTEHEND'}">
+                <h2>Aktionen</h2>
+                <h:form>
+                    <h:commandButton value="Als geborgen melden"
+                                     action="#{netzDetailBean.markiereAlsGeborgen()}"/>
+                    <h:button value="Als verschollen melden" outcome="verschollen-melden">
+                        <f:param name="netzId" value="#{netzDetailBean.geisternetzId}"/>
+                    </h:button>
+                </h:form>
+            </h:panelGroup>
+
+        </h:panelGroup>
+
+        <div class="btn-row">
+            <h:button value="Zurück" outcome="#{netzDetailBean.fromPage}"/>
+        </div>
+    </div>
+</h:body>
+</html>

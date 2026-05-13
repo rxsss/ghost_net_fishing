@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>Ghost Net Fishing – Startseite</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <div class="page-container">
+        <nav class="navbar">
+            <h:button value="Startseite" outcome="index"/>
+            <h:button value="Geisternetz melden" outcome="netz-melden"/>
+            <h:button value="Offene Geisternetze" outcome="offene-netze"/>
+            <h:button value="Alle Geisternetze" outcome="alle-netze"/>
+        </nav>
+
+        <h1>Ghost Net Fishing</h1>
+        <p>Willkommen. Bitte wählen Sie eine Aktion über die Navigation.</p>
+
+        <h2>Aktuelle Übersicht</h2>
+        <table class="stat-table">
+            <tr>
+                <td>Gemeldet</td>
+                <td>#{startseiteBean.anzahlGemeldet}</td>
+            </tr>
+            <tr>
+                <td>Bergung bevorstehend</td>
+                <td>#{startseiteBean.anzahlBergungBevorstehend}</td>
+            </tr>
+            <tr>
+                <td>Geborgen</td>
+                <td>#{startseiteBean.anzahlGeborgen}</td>
+            </tr>
+            <tr>
+                <td>Verschollen</td>
+                <td>#{startseiteBean.anzahlVerschollen}</td>
+            </tr>
+        </table>
+    </div>
+</h:body>
+</html>

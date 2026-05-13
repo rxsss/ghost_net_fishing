@@ -1,0 +1,286 @@
+/* Ghost Net Fishing – Stylesheet */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.93rem;
+    background: #eef1f5;
+    color: #1a202c;
+    margin: 0;
+    padding: 0;
+}
+
+/* Seitenrahmen */
+
+.page-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 1.5rem 2rem;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+}
+
+/* Ueberschriften */
+
+h1 {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #1a202c;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+h2 {
+    font-size: 0.98rem;
+    font-weight: bold;
+    color: #2d3748;
+    margin-top: 1.4rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+p {
+    margin-top: 1rem;
+}
+
+/* Navigationsleiste */
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    background: #2d3748;
+    padding: 0.6rem 1rem;
+    margin: -1.5rem -2rem 1.5rem -2rem;
+}
+
+.navbar input[type="button"] {
+    background: transparent;
+    color: #cbd5e0;
+    border: 1px solid #4a5568;
+    padding: 0.28rem 0.8rem;
+    font-size: 0.85rem;
+    margin-right: 0;
+    display: inline-block;
+    width: auto;
+}
+
+.navbar input[type="button"]:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: #a0aec0;
+    color: #fff;
+}
+
+/* Primaerer Button: h:commandButton → input[type="submit"] */
+
+input[type="submit"] {
+    background: #2d3748;
+    color: #fff;
+    border: 1px solid #1a202c;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+    cursor: pointer;
+    margin-right: 0.4rem;
+}
+
+input[type="submit"]:hover {
+    background: #1a202c;
+}
+
+/* Sekundaerer Button: h:button → input[type="button"] */
+
+input[type="button"] {
+    background: #fff;
+    color: #2d3748;
+    border: 1px solid #b0b8c4;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+    cursor: pointer;
+    margin-right: 0.4rem;
+}
+
+input[type="button"]:hover {
+    background: #f0f4f8;
+    border-color: #718096;
+    color: #1a202c;
+}
+
+/* Buttons in Datentabellen: block, volle Breite */
+
+.data-table input[type="button"],
+.data-table input[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.3rem;
+    margin-right: 0;
+    text-align: center;
+}
+
+/* Formular-Grid (h:panelGrid) */
+
+.form-grid td {
+    padding: 0.45rem 0.6rem;
+    vertical-align: middle;
+}
+
+.form-grid td:first-child {
+    font-weight: 600;
+    text-align: right;
+    color: #4a5568;
+    white-space: nowrap;
+}
+
+.form-grid input[type="text"],
+.form-grid textarea {
+    padding: 0.3rem 0.45rem;
+    border: 1px solid #b0b8c4;
+    width: 230px;
+    font-size: 0.9rem;
+    color: #1a202c;
+}
+
+.form-grid input[type="text"]:focus,
+.form-grid textarea:focus {
+    outline: none;
+    border-color: #4a90d9;
+}
+
+.form-grid input:disabled,
+.form-grid textarea:disabled {
+    background: #f0f2f5;
+    color: #999;
+    border-color: #d8dde4;
+    cursor: not-allowed;
+}
+
+.form-grid textarea {
+    width: 230px;
+    resize: vertical;
+}
+
+/* Trennlinie ueber Button-Zeile */
+
+.btn-row {
+    margin-top: 1.2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Datentabellen */
+
+.data-table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.data-table th {
+    background: #f0f4f8;
+    border: 1px solid #c9d4de;
+    padding: 0.45rem 0.7rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #2d3748;
+}
+
+.data-table td {
+    border: 1px solid #d8e0ea;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.data-table tr:nth-child(even) td {
+    background: #f7fafc;
+}
+
+/* Meldungen */
+
+.error-msg {
+    color: #c53030;
+    background: #fff5f5;
+    border: 1px solid #fed7d7;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 0.8rem;
+}
+
+.success-msg {
+    color: #276749;
+    background: #f0fff4;
+    border: 1px solid #c6f6d5;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 0.8rem;
+}
+
+.info-msg {
+    color: #4a5568;
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+/* Statistiktabelle Startseite */
+
+.stat-table {
+    border-collapse: collapse;
+    margin-top: 0.8rem;
+    min-width: 280px;
+}
+
+.stat-table td {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+    border: 1px solid #e2e8f0;
+}
+
+.stat-table td:first-child {
+    font-weight: 600;
+    color: #4a5568;
+    background: #f7fafc;
+    text-align: right;
+    width: 200px;
+}
+
+.stat-table td:last-child {
+    text-align: center;
+    min-width: 60px;
+}
+
+/* Statuskennzeichnung */
+
+.status-badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.78rem;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+.status-GEMELDET {
+    background: #ebf8ff;
+    color: #2b6cb0;
+}
+
+.status-BERGUNG_BEVORSTEHEND {
+    background: #fffff0;
+    color: #744210;
+}
+
+.status-GEBORGEN {
+    background: #f0fff4;
+    color: #276749;
+}
+
+.status-VERSCHOLLEN {
+    background: #fff5f5;
+    color: #9b2335;
+}

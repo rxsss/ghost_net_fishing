@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Geisternetz melden</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <div class="page-container">
+        <nav class="navbar">
+            <h:button value="Startseite" outcome="index"/>
+            <h:button value="Geisternetz melden" outcome="netz-melden"/>
+            <h:button value="Offene Geisternetze" outcome="offene-netze"/>
+            <h:button value="Alle Geisternetze" outcome="alle-netze"/>
+        </nav>
+
+        <h1>Geisternetz melden</h1>
+
+        <h:messages globalOnly="true" showDetail="false" styleClass="error-msg"/>
+
+        <h:form id="meldeformular">
+            <h:panelGrid columns="3" styleClass="form-grid">
+
+                <h:outputLabel for="latitude" value="Breitengrad (Latitude)"/>
+                <h:inputText id="latitude"
+                             value="#{geisternetzMeldenBean.geisternetz.latitude}"
+                             required="true"
+                             requiredMessage="Breitengrad ist erforderlich."
+                             converterMessage="Bitte eine gültige Dezimalzahl eingeben (z.B. 53.55)."
+                             validatorMessage="Breitengrad muss zwischen -90 und 90 liegen.">
+                    <f:convertNumber locale="en" maxFractionDigits="6"/>
+                    <f:validateDoubleRange minimum="-90" maximum="90"/>
+                </h:inputText>
+                <h:message for="latitude" styleClass="error-msg"/>
+
+                <h:outputLabel for="longitude" value="Längengrad (Longitude)"/>
+                <h:inputText id="longitude"
+                             value="#{geisternetzMeldenBean.geisternetz.longitude}"
+                             required="true"
+                             requiredMessage="Längengrad ist erforderlich."
+                             converterMessage="Bitte eine gültige Dezimalzahl eingeben (z.B. 9.99)."
+                             validatorMessage="Längengrad muss zwischen -180 und 180 liegen.">
+                    <f:convertNumber locale="en" maxFractionDigits="6"/>
+                    <f:validateDoubleRange minimum="-180" maximum="180"/>
+                </h:inputText>
+                <h:message for="longitude" styleClass="error-msg"/>
+
+                <h:outputLabel for="groesse" value="Geschätzte Größe"/>
+                <h:inputText id="groesse"
+                             value="#{geisternetzMeldenBean.geisternetz.geschaetzteGroesse}"
+                             required="true"
+                             requiredMessage="Größenangabe ist erforderlich."
+                             validatorMessage="Bitte mindestens 2 Zeichen eingeben.">
+                    <f:validateLength minimum="2"/>
+                </h:inputText>
+                <h:message for="groesse" styleClass="error-msg"/>
+
+                <h:outputLabel for="beschreibung" value="Beschreibung (optional)"/>
+                <h:inputTextarea id="beschreibung"
+                                 value="#{geisternetzMeldenBean.geisternetz.beschreibung}"
+                                 rows="3" cols="30"/>
+                <h:outputText value=""/>
+
+                <h:outputLabel for="anonym" value="Anonyme Meldung"/>
+                <h:selectBooleanCheckbox id="anonym"
+                                         value="#{geisternetzMeldenBean.meldendePerson.anonym}"
+                                         onclick="toggleAnonymFelder()"/>
+                <h:outputText value=""/>
+
+                <h:outputLabel for="name" value="Name"/>
+                <h:inputText id="name"
+                             value="#{geisternetzMeldenBean.meldendePerson.name}"/>
+                <h:outputText value=""/>
+
+                <h:outputLabel for="telefonnummer" value="Telefonnummer"/>
+                <h:inputText id="telefonnummer"
+                             value="#{geisternetzMeldenBean.meldendePerson.telefonnummer}"/>
+                <h:outputText value=""/>
+
+            </h:panelGrid>
+
+            <div class="btn-row">
+                <h:commandButton value="Meldung speichern"
+                                 action="#{geisternetzMeldenBean.speichern()}"/>
+                <h:button value="Abbrechen" outcome="index"/>
+            </div>
+        </h:form>
+    </div>
+
+    <script type="text/javascript">
+        function toggleAnonymFelder() {
+            var anonym = document.getElementById('meldeformular:anonym');
+            var nameEl = document.getElementById('meldeformular:name');
+            var telEl = document.getElementById('meldeformular:telefonnummer');
+            if (anonym &amp;&amp; nameEl &amp;&amp; telEl) {
+                nameEl.disabled = anonym.checked;
+                telEl.disabled = anonym.checked;
+            }
+        }
+        window.addEventListener('DOMContentLoaded', toggleAnonymFelder);
+    </script>
+</h:body>
+</html>

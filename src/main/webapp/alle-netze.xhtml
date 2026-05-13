@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Alle Geisternetze</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <div class="page-container">
+        <nav class="navbar">
+            <h:button value="Startseite" outcome="index"/>
+            <h:button value="Geisternetz melden" outcome="netz-melden"/>
+            <h:button value="Offene Geisternetze" outcome="offene-netze"/>
+            <h:button value="Alle Geisternetze" outcome="alle-netze"/>
+        </nav>
+
+        <h1>Alle Geisternetze</h1>
+
+        <h:dataTable value="#{alleNetzeBean.alleNetze}"
+                     var="netz"
+                     styleClass="data-table">
+
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{netz.id}
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Status</f:facet>
+                <h:outputText value="#{netz.status}"
+                              styleClass="status-badge status-#{netz.status}"/>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Größe</f:facet>
+                #{netz.geschaetzteGroesse}
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Standort</f:facet>
+                #{netz.latitude} / #{netz.longitude}
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Gemeldet am</f:facet>
+                <h:outputText value="#{netz.meldedatum}">
+                    <f:convertDateTime pattern="dd.MM.yyyy HH:mm" type="localDateTime"/>
+                </h:outputText>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Details</f:facet>
+                <h:button value="Details" outcome="netz-detail">
+                    <f:param name="netzId" value="#{netz.id}"/>
+                    <f:param name="from"   value="alle-netze"/>
+                </h:button>
+            </h:column>
+
+        </h:dataTable>
+
+        <h:outputText value="Noch keine Geisternetze vorhanden."
+                      rendered="#{empty alleNetzeBean.alleNetze}"
+                      styleClass="info-msg"/>
+    </div>
+</h:body>
+</html>
